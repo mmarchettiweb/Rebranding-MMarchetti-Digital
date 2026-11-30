@@ -202,9 +202,36 @@ fieldset { padding: 0; border: 0; min-width: 0; }
 .hero__facts dd,
 .facts dd { font-size: var(--text-small); line-height: var(--lh-small); }
 
+/* Foto scontornata (sfondo trasparente), senza riquadro: si appoggia sul fondo Carta.
+   Su mobile mezzo busto, tagliato dal basso; da 840px figura intera, alta quasi quanto la hero. */
+.hero__photo {
+  display: block;
+  justify-self: center;
+  width: 100%;
+  max-width: 280px;
+  height: 380px;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
 @media (min-width: 840px) {
-  .hero__main { grid-column: 1 / span 7; }
-  .hero__facts { grid-column: 9 / span 4; align-self: end; }
+  .hero__main { grid-column: 1 / span 7; grid-row: 1; }
+  .hero__facts {
+    grid-column: 1 / span 7;
+    grid-row: 2;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: var(--space-3);
+    align-self: start;
+  }
+  .hero__photo {
+    grid-column: 9 / span 4;
+    grid-row: 1 / span 2;
+    align-self: center;
+    justify-self: center;
+    width: auto;
+    height: clamp(520px, calc(100svh - var(--header-h) - 160px), 760px);
+    object-fit: contain;
+  }
 }
 @media (max-width: 599px) {
   .hero { padding: var(--space-5) 0 var(--space-6); }
@@ -551,20 +578,21 @@ fieldset { padding: 0; border: 0; min-width: 0; }
 }
 
 /* ---------- Chi sono: foto ---------- */
-/* Su mobile il taglio 16:10 tiene il volto in alto; da 840px la foto è intera (4:5) */
+/* Mezzo busto scontornato (sfondo trasparente), senza riquadro. Il taglio dritto in basso
+   poggia sulla linea che chiude l'apertura: niente padding sotto, foto in fondo alla sezione. */
+.page-head--photo { padding-bottom: 0; }
+.page-head--photo > .container { flex: 1; align-content: space-between; }
 .about__photo {
   display: block;
+  justify-self: center;
   width: 100%;
+  max-width: 340px;
   height: auto;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  object-position: 50% 8%;
-  background: var(--bianco);
-  border: 1px solid var(--linea);
-  border-radius: var(--radius);
 }
 @media (min-width: 840px) {
-  .about__photo { grid-column: 9 / span 4; aspect-ratio: 4 / 5; align-self: end; }
+  .page-head--photo > .container { align-content: stretch; }
+  .page-head--photo .page-head__main { align-self: center; padding-bottom: var(--space-6); }
+  .about__photo { grid-column: 9 / span 4; align-self: end; max-width: none; }
 }
 
 /* ---------- Contatti: modulo su 7 colonne, informazioni su 4 ---------- */
